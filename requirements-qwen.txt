@@ -1,0 +1,7 @@
+# Separate modern environment; install the repository with --no-deps.
+transformers>=5.0
+accelerate
+pydantic
+tqdm
+xopen
+pytest
