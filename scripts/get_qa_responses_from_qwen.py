@@ -168,9 +168,9 @@ def chunks(lst, n):
     for i in range(0, len(lst), n):
         yield lst[i : i + n]
 
-
+# Based on https://huggingface.co/Qwen/Qwen2.5-7B-Instruct
+# Also compatible with selected Qwen3.5 models.
 def load_qwen_model(model_name):
-    #https://huggingface.co/Qwen/Qwen3.5-0.8B
     if not torch.cuda.is_available():
         raise RuntimeError("A CUDA GPU is required to run this experiment.")
     dtype = "auto" if torch.cuda.is_bf16_supported() else torch.float16
@@ -192,7 +192,6 @@ def load_qwen_model(model_name):
 
 
 def format_qwen_chat_prompt(prompt, tokenizer):
-    #https://huggingface.co/Qwen/Qwen3.5-0.8B
     messages = [
         #{"role": "system", "content": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant."},
         {"role": "user", "content": prompt}
@@ -209,7 +208,6 @@ def format_qwen_chat_prompt(prompt, tokenizer):
 
 
 def generate_qwen_response(model, tokenizer, text, max_new_tokens, temperature, top_p):
-    #https://huggingface.co/Qwen/Qwen3.5-0.8B
     model_inputs = tokenizer([text], return_tensors="pt", add_special_tokens=False).to(model.device)
 
     generated_ids = model.generate(
